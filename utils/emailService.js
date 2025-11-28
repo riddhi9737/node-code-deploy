@@ -243,7 +243,7 @@ export const sendAppointmentNotification = async (appointment, recipientEmail, r
     });
 
     const mailOptions = {
-      from: `"Workstream Automations" <${process.env.EMAIL_USER}>`,
+      from: process.env.EMAIL_USER,
       to: recipientEmail,
       subject: `New ${appointment.type} Scheduled - ${appointment.client.name}`,
       html: `
@@ -301,7 +301,7 @@ export const sendRecordingNotification = async (recording, recipientEmail, recip
     };
 
     const mailOptions = {
-      from: `"Workstream Automations" <${process.env.EMAIL_USER}>`,
+      from: process.env.EMAIL_USER,
       to: recipientEmail,
       subject: `New Recording: ${recording.title}`,
       html: `
